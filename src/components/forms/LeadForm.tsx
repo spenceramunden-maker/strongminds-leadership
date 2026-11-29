@@ -20,6 +20,7 @@ export type Field = {
 };
 
 export type LeadFormProps = {
+  onSuccess?: () => void;
   table:
     | "youth_program_interests"
     | "general_interests"
@@ -119,6 +120,7 @@ export function LeadForm(props: LeadFormProps) {
       toast.error("We could not save your submission. Please try again or use the contact page.");
       return;
     }
+    props.onSuccess?.();
     setDone(true);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }

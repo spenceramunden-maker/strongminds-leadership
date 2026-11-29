@@ -178,6 +178,11 @@ function WeekendWarrior() {
           <LeadForm
             table="youth_program_interests"
             sourceForm="Weekend Warrior January Cohort"
+            onSuccess={() =>
+              window.__lovableEvents?.track?.("project.saturday_reservation_submitted", {
+                page: "weekend_warrior",
+              })
+            }
             title="Reserve a January Weekend Warrior Spot"
             intro="Space is limited so every student gets real mentor attention."
             nameField="parent_name"

@@ -42,7 +42,9 @@ function YouthAcademy() {
         imageAlt="Students collaborating in a leadership session"
       >
         <CTARow>
-          <CTA to="/weekend-warrior" variant="gold">
+          <CTA to="/weekend-warrior" variant="gold"
+                onClick={() => window.__lovableEvents?.track?.("project.saturday_cta_clicked", { cta: "explore" })}
+              >
             Explore Saturday Leadership
           </CTA>
           <CTA to="/enroll" variant="outline-light">
@@ -76,10 +78,14 @@ function YouthAcademy() {
               }
             />
             <CTARow>
-              <CTA to="/weekend-warrior" variant="gold">
+              <CTA to="/weekend-warrior" variant="gold"
+                onClick={() => window.__lovableEvents?.track?.("project.saturday_cta_clicked", { cta: "reserve" })}
+              >
                 Reserve a Saturday Spot
               </CTA>
-              <CTA to="/schedule-a-call" variant="outline-light">
+              <CTA to="/schedule-a-call" variant="outline-light"
+                onClick={() => window.__lovableEvents?.track?.("project.saturday_cta_clicked", { cta: "ask_question" })}
+              >
                 Ask a Question
               </CTA>
             </CTARow>

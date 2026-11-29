@@ -8,8 +8,10 @@ export function CTA({
   children,
   variant = "ink",
   className,
+  onClick,
 }: {
   to: string;
+  onClick?: () => void;
   children: ReactNode;
   variant?: "gold" | "ink" | "outline" | "outline-light";
   className?: string;
@@ -21,7 +23,7 @@ export function CTA({
     "outline-light": "btn btn-outline-light",
   } as const;
   return (
-    <Link to={to as never} className={cn(variants[variant], className)}>
+    <Link to={to as never} className={cn(variants[variant], className)} onClick={onClick}>
       {children}
     </Link>
   );

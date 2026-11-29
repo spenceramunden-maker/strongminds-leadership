@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.saturday_cta_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a Saturday Leadership Experience call to action on the Youth Academy page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cta": {
+            "enum": [
+              "explore",
+              "reserve",
+              "ask_question"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "cta"
+        ],
+        "type": "object"
+      }
+    },
+    "project.saturday_reservation_submitted": {
+      "event_schema_version": 1,
+      "description": "A family successfully submitted the Saturday / Weekend Warrior reservation form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}
