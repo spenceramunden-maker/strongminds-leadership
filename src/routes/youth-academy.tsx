@@ -151,6 +151,17 @@ function YouthAcademy() {
             Parent Night Off events during the program year.
           </InfoCard>
           <InfoCard
+            title="Weekend Warrior · January Cohort"
+            footer={
+              <CTA to="/weekend-warrior" variant="gold">
+                Reserve a January Spot
+              </CTA>
+            }
+          >
+            Our flagship January experience: in-person Saturdays of leadership, service, and
+            entrepreneurship with a small, mentor-led cohort and no full-year commitment.
+          </InfoCard>
+          <InfoCard
             title="Short-Term Programs"
             footer={
               <CTA to="/short-programs" variant="ink">

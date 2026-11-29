@@ -120,6 +120,20 @@ function Index() {
         </div>
       </section>
 
+      <section className="border-b border-ink-foreground/10 bg-ink text-ink-foreground">
+        <div className="container-page grid gap-4 py-8 sm:flex sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <span className="eyebrow block">Now enrolling · January Cohort</span>
+            <p className="mt-2 font-display text-2xl">
+              Weekend Warrior: in-person Saturdays of leadership, service, and entrepreneurship.
+            </p>
+          </div>
+          <CTA to="/weekend-warrior" variant="gold" className="shrink-0">
+            Reserve a Spot
+          </CTA>
+        </div>
+      </section>
+
       <Section>
         <SectionHead
           eyebrow="Four connected divisions"

@@ -1,5 +1,6 @@
 export const YOUTH_SUBNAV = [
   { label: "Overview", to: "/youth-academy" },
+  { label: "Weekend Warrior", to: "/weekend-warrior" },
   { label: "Summer Intensive", to: "/summer-intensive" },
   { label: "Short-Term Programs", to: "/short-programs" },
   { label: "Cohort Programs", to: "/cohort-programs" },

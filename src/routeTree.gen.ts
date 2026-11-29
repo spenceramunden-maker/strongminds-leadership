@@ -41,6 +41,7 @@ import { Route as SummerIntensiveRouteImport } from './routes/summer-intensive'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualCampusRouteImport } from './routes/virtual-campus'
 import { Route as VirtualCampusLoginRouteImport } from './routes/virtual-campus-login'
+import { Route as WeekendWarriorRouteImport } from './routes/weekend-warrior'
 import { Route as YouthAcademyRouteImport } from './routes/youth-academy'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedArenaRouteRouteImport } from './routes/_authenticated/arena/route'
@@ -216,6 +217,11 @@ const VirtualCampusLoginRoute = VirtualCampusLoginRouteImport.update({
   path: '/virtual-campus-login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeekendWarriorRoute = WeekendWarriorRouteImport.update({
+  id: '/weekend-warrior',
+  path: '/weekend-warrior',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const YouthAcademyRoute = YouthAcademyRouteImport.update({
   id: '/youth-academy',
   path: '/youth-academy',
@@ -333,6 +339,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/virtual-campus': typeof VirtualCampusRoute
   '/virtual-campus-login': typeof VirtualCampusLoginRoute
+  '/weekend-warrior': typeof WeekendWarriorRoute
   '/youth-academy': typeof YouthAcademyRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/arena': typeof AuthenticatedArenaRouteRouteWithChildren
@@ -381,6 +388,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/virtual-campus': typeof VirtualCampusRoute
   '/virtual-campus-login': typeof VirtualCampusLoginRoute
+  '/weekend-warrior': typeof WeekendWarriorRoute
   '/youth-academy': typeof YouthAcademyRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/moderation': typeof AuthenticatedAdminModerationRoute
@@ -429,6 +437,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/virtual-campus': typeof VirtualCampusRoute
   '/virtual-campus-login': typeof VirtualCampusLoginRoute
+  '/weekend-warrior': typeof WeekendWarriorRoute
   '/youth-academy': typeof YouthAcademyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/arena': typeof AuthenticatedArenaRouteRouteWithChildren
@@ -479,6 +488,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-campus'
     | '/virtual-campus-login'
+    | '/weekend-warrior'
     | '/youth-academy'
     | '/admin'
     | '/arena'
@@ -527,6 +537,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-campus'
     | '/virtual-campus-login'
+    | '/weekend-warrior'
     | '/youth-academy'
     | '/admin/inbox'
     | '/admin/moderation'
@@ -574,6 +585,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-campus'
     | '/virtual-campus-login'
+    | '/weekend-warrior'
     | '/youth-academy'
     | '/_authenticated/admin'
     | '/_authenticated/arena'
@@ -624,6 +636,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VirtualCampusRoute: typeof VirtualCampusRoute
   VirtualCampusLoginRoute: typeof VirtualCampusLoginRoute
+  WeekendWarriorRoute: typeof WeekendWarriorRoute
   YouthAcademyRoute: typeof YouthAcademyRoute
 }
 
@@ -853,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VirtualCampusLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weekend-warrior': {
+      id: '/weekend-warrior'
+      path: '/weekend-warrior'
+      fullPath: '/weekend-warrior'
+      preLoaderRoute: typeof WeekendWarriorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/youth-academy': {
       id: '/youth-academy'
       path: '/youth-academy'
@@ -1055,6 +1075,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VirtualCampusRoute: VirtualCampusRoute,
   VirtualCampusLoginRoute: VirtualCampusLoginRoute,
+  WeekendWarriorRoute: WeekendWarriorRoute,
   YouthAcademyRoute: YouthAcademyRoute,
 }
 export const routeTree = rootRouteImport

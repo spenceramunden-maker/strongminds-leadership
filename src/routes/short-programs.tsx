@@ -109,6 +109,20 @@ function ShortPrograms() {
         />
       </Section>
 
+      <Section tone="ink">
+        <SectionHead
+          light
+          eyebrow="Featured · January Cohort"
+          title="Weekend Warrior is our primary January offering"
+          lead="In-person Saturdays of leadership, service, and entrepreneurship with a small, mentor-led cohort. Reserve a spot with no payment up front."
+        />
+        <CTARow className="mt-8">
+          <CTA to="/weekend-warrior" variant="gold">
+            Explore Weekend Warrior
+          </CTA>
+        </CTARow>
+      </Section>
+
       <Section tone="sand">
         <Grid cols={2}>
           {OFFERINGS.map((o) => (
