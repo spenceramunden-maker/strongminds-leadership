@@ -37,16 +37,16 @@ function YouthAcademy() {
       <PageHero
         eyebrow="SMYLA"
         title="Strong Minds Youth Leadership Academy"
-        subtitle="Leadership, learning, brotherhood, mentorship, and purpose."
+        subtitle="Our signature in-person Saturday Leadership Experience — leadership, service, brotherhood, and purpose, one Saturday at a time."
         image={heroImage}
         imageAlt="Students collaborating in a leadership session"
       >
         <CTARow>
-          <CTA to="/enroll" variant="gold">
-            Enroll a Student
+          <CTA to="/weekend-warrior" variant="gold">
+            Explore Saturday Leadership
           </CTA>
-          <CTA to="/interest" variant="outline-light">
-            Join the Interest List
+          <CTA to="/enroll" variant="outline-light">
+            Enroll a Student
           </CTA>
           <CTA to="/schedule-a-call" variant="outline-light">
             Schedule a Call
@@ -54,6 +54,50 @@ function YouthAcademy() {
         </CTARow>
       </PageHero>
       <SubNav links={YOUTH_SUBNAV} />
+
+      <Section tone="ink">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <SectionHead
+              eyebrow="Our Primary Experience"
+              title="The Saturday Leadership Experience"
+              lead={
+                <>
+                  <p>
+                    Saturdays are the heart of Strong Minds. Students gather in person for a full
+                    morning of leadership training, service, team challenges, and mentorship with
+                    adults who show up for them.
+                  </p>
+                  <p>
+                    It is the easiest way to join the Academy and the foundation every other
+                    pathway builds on.
+                  </p>
+                </>
+              }
+            />
+            <CTARow>
+              <CTA to="/weekend-warrior" variant="gold">
+                Reserve a Saturday Spot
+              </CTA>
+              <CTA to="/schedule-a-call" variant="outline-light">
+                Ask a Question
+              </CTA>
+            </CTARow>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">Every Saturday includes</p>
+            <Bullets
+              items={[
+                "Lead — hands-on leadership challenges",
+                "Serve — community service in action",
+                "Build — entrepreneurship and real-world projects",
+                "Belong — brotherhood, mentorship, and reflection",
+                "Parent check-in and progress highlights",
+              ]}
+            />
+          </div>
+        </div>
+      </Section>
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
