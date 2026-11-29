@@ -116,7 +116,7 @@ function AdminVideos() {
                 .from("videos")
                 .insert({
                   slot: WELCOME_VIDEO_SLOT,
-                  title: title || "Welcome video",
+                  title: title || `Welcome video (${new Date().toLocaleString()})`,
                   kind: "file",
                   storage_path: path,
                   is_active: false,
@@ -125,7 +125,12 @@ function AdminVideos() {
                 .select("id")
                 .single();
               if (error || !inserted) {
-                toast.error(error?.message ?? "We could not save that video.");
+                await supabase.storage.from("arena-videos").remove([path]);
+                toast.error(
+                  error?.code === "23505"
+                    ? "A video with that title already exists. Please use a different title."
+                    : "We could not save that video.",
+                );
                 return;
               }
               await activateOnly(inserted.id);
@@ -172,7 +177,7 @@ function AdminVideos() {
                 .from("videos")
                 .insert({
                   slot: WELCOME_VIDEO_SLOT,
-                  title: title || "Welcome video",
+                  title: title || `Welcome video (${new Date().toLocaleString()})`,
                   kind: "link",
                   external_url: url,
                   is_active: false,
@@ -181,7 +186,11 @@ function AdminVideos() {
                 .select("id")
                 .single();
               if (error || !inserted) {
-                toast.error(error?.message ?? "We could not save that link.");
+                toast.error(
+                  error?.code === "23505"
+                    ? "A video with that title already exists. Please use a different title."
+                    : "We could not save that link.",
+                );
                 return;
               }
               await activateOnly(inserted.id);
