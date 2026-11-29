@@ -8,6 +8,13 @@
       "when": 1795969861510,
       "tag": "0000_tighten_arena_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795974122263,
+      "tag": "0001_tighten_video_message_storage_policies",
+      "breakpoints": true
     }
   ]
 }
