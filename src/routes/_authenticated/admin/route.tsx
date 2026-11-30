@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 const LINKS = [
-  { to: "/admin", label: "Families", exact: true },
+  { to: "/admin", label: "Dashboard", exact: true },
   { to: "/admin/inbox", label: "Inbox" },
   { to: "/admin/moderation", label: "Moderation" },
   { to: "/admin/program", label: "Orientation & handbook" },
