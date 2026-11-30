@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Website chat: AI calls and all chat table writes go through server functions using the admin client (src/lib/chat.*); tables are staff-read-only via RLS. Why: anonymous visitors must chat without accounts while transcripts stay private to founder tools.
+- Chat model is openai/gpt-6.1-terra (Responses). Why: it's allowed by the workspace retention policy.

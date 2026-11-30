@@ -11,6 +11,7 @@ const LINKS = [
   { to: "/admin/moderation", label: "Moderation" },
   { to: "/admin/program", label: "Orientation & handbook" },
   { to: "/admin/videos", label: "Videos" },
+  { to: "/admin/chats", label: "Chats" },
 ] as const;
 
 function AdminLayout() {

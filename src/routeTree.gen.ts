@@ -46,6 +46,7 @@ import { Route as YouthAcademyRouteImport } from './routes/youth-academy'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedArenaRouteRouteImport } from './routes/_authenticated/arena/route'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminChatsRouteImport } from './routes/_authenticated/admin/chats'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin/inbox'
 import { Route as AuthenticatedAdminModerationRouteImport } from './routes/_authenticated/admin/moderation'
 import { Route as AuthenticatedAdminProgramRouteImport } from './routes/_authenticated/admin/program'
@@ -242,6 +243,11 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminChatsRoute = AuthenticatedAdminChatsRouteImport.update({
+  id: '/chats',
+  path: '/chats',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const AuthenticatedAdminInboxRoute = AuthenticatedAdminInboxRouteImport.update({
   id: '/inbox',
   path: '/inbox',
@@ -343,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/youth-academy': typeof YouthAcademyRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/arena': typeof AuthenticatedArenaRouteRouteWithChildren
+  '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/admin/program': typeof AuthenticatedAdminProgramRoute
@@ -390,6 +397,7 @@ export interface FileRoutesByTo {
   '/virtual-campus-login': typeof VirtualCampusLoginRoute
   '/weekend-warrior': typeof WeekendWarriorRoute
   '/youth-academy': typeof YouthAcademyRoute
+  '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/admin/program': typeof AuthenticatedAdminProgramRoute
@@ -441,6 +449,7 @@ export interface FileRoutesById {
   '/youth-academy': typeof YouthAcademyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/arena': typeof AuthenticatedArenaRouteRouteWithChildren
+  '/_authenticated/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/_authenticated/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/_authenticated/admin/program': typeof AuthenticatedAdminProgramRoute
@@ -492,6 +501,7 @@ export interface FileRouteTypes {
     | '/youth-academy'
     | '/admin'
     | '/arena'
+    | '/admin/chats'
     | '/admin/inbox'
     | '/admin/moderation'
     | '/admin/program'
@@ -539,6 +549,7 @@ export interface FileRouteTypes {
     | '/virtual-campus-login'
     | '/weekend-warrior'
     | '/youth-academy'
+    | '/admin/chats'
     | '/admin/inbox'
     | '/admin/moderation'
     | '/admin/program'
@@ -589,6 +600,7 @@ export interface FileRouteTypes {
     | '/youth-academy'
     | '/_authenticated/admin'
     | '/_authenticated/arena'
+    | '/_authenticated/admin/chats'
     | '/_authenticated/admin/inbox'
     | '/_authenticated/admin/moderation'
     | '/_authenticated/admin/program'
@@ -901,6 +913,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/chats': {
+      id: '/_authenticated/admin/chats'
+      path: '/chats'
+      fullPath: '/admin/chats'
+      preLoaderRoute: typeof AuthenticatedAdminChatsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/inbox': {
       id: '/_authenticated/admin/inbox'
       path: '/inbox'
@@ -982,6 +1001,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminChatsRoute: typeof AuthenticatedAdminChatsRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
   AuthenticatedAdminModerationRoute: typeof AuthenticatedAdminModerationRoute
   AuthenticatedAdminProgramRoute: typeof AuthenticatedAdminProgramRoute
@@ -991,6 +1011,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminChatsRoute: AuthenticatedAdminChatsRoute,
     AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
     AuthenticatedAdminModerationRoute: AuthenticatedAdminModerationRoute,
     AuthenticatedAdminProgramRoute: AuthenticatedAdminProgramRoute,

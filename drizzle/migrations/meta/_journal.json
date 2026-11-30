@@ -15,6 +15,13 @@
       "when": 1795974122263,
       "tag": "0001_tighten_video_message_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796030294717,
+      "tag": "0002_visitor_chat",
+      "breakpoints": true
     }
   ]
 }
