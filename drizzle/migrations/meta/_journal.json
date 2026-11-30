@@ -22,6 +22,13 @@
       "when": 1796030294717,
       "tag": "0002_visitor_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796030490067,
+      "tag": "0003_parent_login_identifiers",
+      "breakpoints": true
     }
   ]
 }

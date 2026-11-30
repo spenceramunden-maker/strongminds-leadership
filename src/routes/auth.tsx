@@ -2,11 +2,14 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { displayNameFrom } from "@/lib/arena";
+import { useServerFn } from "@tanstack/react-start";
+import { checkUsername, signInWithIdentifier, USERNAME_RE } from "@/lib/auth-login.functions";
 import { Section } from "@/components/site/kit";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  validateSearch: (search: Record<string, unknown>): { mode?: "signin" | "signup" } =>
+    search["mode"] === "signup" ? { mode: "signup" } : search["mode"] === "signin" ? { mode: "signin" } : {},
   component: AuthPage,
   head: () => ({
     meta: [
@@ -32,7 +35,17 @@ const field =
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const search = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(search.mode ?? "signin");
+  const [identifier, setIdentifier] = useState("");
+  const [username, setUsername] = useState("");
+  const [preferred, setPreferred] = useState<"email" | "text">("email");
+  const checkName = useServerFn(checkUsername);
+  const login = useServerFn(signInWithIdentifier);
+
+  useEffect(() => {
+    if (search.mode) setMode(search.mode);
+  }, [search.mode]);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,34 +64,40 @@ function AuthPage() {
     setBusy(true);
     try {
       if (mode === "signup") {
+        const uname = username.trim();
+        if (!USERNAME_RE.test(uname)) throw new Error("Usernames are 3–30 letters, numbers, dots or underscores.");
+        if (phone.replace(/\D/g, "").length < 10) throw new Error("Please enter a valid mobile phone number.");
+        const { available } = await checkName({ data: { username: uname } });
+        if (!available) throw new Error("That username is taken. Please choose another.");
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
             emailRedirectTo: `${window.location.origin}/arena`,
-            data: { full_name: fullName.trim(), phone: phone.trim(), sms_opt_in: smsOptIn },
+            data: {
+              full_name: fullName.trim(),
+              phone: phone.trim(),
+              sms_opt_in: smsOptIn || preferred === "text",
+              preferred_contact: preferred,
+              username: uname.toLowerCase(),
+            },
           },
         });
         if (error) throw error;
-        if (data.user && data.session) {
-          await supabase.from("profiles").upsert({
-            id: data.user.id,
-            full_name: fullName.trim(),
-            display_name: displayNameFrom(fullName, "Strong Minds Family"),
-            email: email.trim(),
-            phone: phone.trim() || null,
-            sms_opt_in: smsOptIn,
-          });
+        if (data.session) {
           toast.success("Welcome to Strong Minds.");
           void navigate({ to: "/arena" });
         } else {
           toast.success("Check your email to confirm your account, then sign in.");
+          setIdentifier(uname);
           setMode("signin");
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
+        const res = await login({ data: { identifier: identifier.trim(), password } });
+        if (!res.ok) throw new Error(res.error);
+        const { error } = await supabase.auth.setSession({
+          access_token: res.access_token,
+          refresh_token: res.refresh_token,
         });
         if (error) throw error;
         void navigate({ to: "/arena" });
@@ -116,7 +135,7 @@ function AuthPage() {
 
         <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
-          or use your email
+          or with your account
           <span className="h-px flex-1 bg-border" />
         </div>
 
@@ -136,20 +155,61 @@ function AuthPage() {
             </div>
           ) : null}
 
-          <div>
-            <label className="text-sm font-medium text-foreground" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={field}
-            />
-          </div>
+          {mode === "signin" ? (
+            <div>
+              <label className="text-sm font-medium text-foreground" htmlFor="identifier">
+                Email, phone number or username
+              </label>
+              <input
+                id="identifier"
+                required
+                autoComplete="username"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                className={field}
+              />
+            </div>
+          ) : (
+            <>
+              <div>
+                <label className="text-sm font-medium text-foreground" htmlFor="email">
+                  Email
+                </label>
+                <input id="email" type="email" required autoComplete="email" value={email}
+                  onChange={(e) => setEmail(e.target.value)} className={field} />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-foreground" htmlFor="phone">
+                  Mobile phone
+                </label>
+                <input id="phone" type="tel" required autoComplete="tel" value={phone}
+                  onChange={(e) => setPhone(e.target.value)} className={field} />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-foreground" htmlFor="username">
+                  Choose a username
+                </label>
+                <input id="username" required autoComplete="username" value={username}
+                  onChange={(e) => setUsername(e.target.value)} className={field} />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  You can sign in with your email, phone number or this username.
+                </p>
+              </div>
+              <fieldset>
+                <legend className="text-sm font-medium text-foreground">How should we contact you?</legend>
+                <div className="mt-2 flex gap-4 text-sm text-foreground">
+                  <label className="flex items-center gap-2">
+                    <input type="radio" name="preferred" checked={preferred === "email"} onChange={() => setPreferred("email")} />
+                    Email
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input type="radio" name="preferred" checked={preferred === "text"} onChange={() => setPreferred("text")} />
+                    Text message
+                  </label>
+                </div>
+              </fieldset>
+            </>
+          )}
 
           <div>
             <label className="text-sm font-medium text-foreground" htmlFor="password">
@@ -172,18 +232,6 @@ function AuthPage() {
 
           {mode === "signup" ? (
             <>
-              <div>
-                <label className="text-sm font-medium text-foreground" htmlFor="phone">
-                  Mobile phone
-                </label>
-                <input
-                  id="phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className={field}
-                />
-              </div>
               <label className="flex items-start gap-3 text-sm text-muted-foreground">
                 <input
                   type="checkbox"

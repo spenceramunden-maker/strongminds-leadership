@@ -61,7 +61,10 @@ export function Header() {
           <Link to="/virtual-campus-login" className="btn btn-outline-light !px-3 !py-2.5 text-xs">
             Virtual Campus Login
           </Link>
-          <Link to="/enroll" className="btn btn-gold !px-4 !py-2.5 text-sm">
+          <Link to="/auth" search={{ mode: "signin" }} className="btn btn-outline-light !px-3 !py-2.5 text-xs">
+            Parent Login
+          </Link>
+          <Link to="/auth" search={{ mode: "signup" }} className="btn btn-gold !px-4 !py-2.5 text-sm">
             Enroll a Student
           </Link>
         </div>
@@ -91,7 +94,10 @@ export function Header() {
               </Link>
             ))}
             <div className="mt-3 flex flex-col gap-2 border-t border-ink-foreground/10 pt-4">
-              <Link to="/enroll" onClick={() => setOpen(false)} className="btn btn-gold">
+              <Link to="/auth" search={{ mode: "signin" }} onClick={() => setOpen(false)} className="btn btn-outline-light">
+                Parent Login
+              </Link>
+              <Link to="/auth" search={{ mode: "signup" }} onClick={() => setOpen(false)} className="btn btn-gold">
                 Enroll a Student
               </Link>
               <Link

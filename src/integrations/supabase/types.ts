@@ -1090,6 +1090,7 @@ export type Database = {
           preferred_contact: string | null
           sms_opt_in: boolean
           updated_at: string
+          username: string | null
         }
         Insert: {
           created_at?: string
@@ -1101,6 +1102,7 @@ export type Database = {
           preferred_contact?: string | null
           sms_opt_in?: boolean
           updated_at?: string
+          username?: string | null
         }
         Update: {
           created_at?: string
@@ -1112,6 +1114,7 @@ export type Database = {
           preferred_contact?: string | null
           sms_opt_in?: boolean
           updated_at?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -1469,6 +1472,7 @@ export type Database = {
         Returns: boolean
       }
       is_smla_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_username_taken: { Args: { _username: string }; Returns: boolean }
       is_valid_lead_submission: {
         Args: {
           _consent: boolean
@@ -1485,6 +1489,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      resolve_login_email: { Args: { _identifier: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "staff"
